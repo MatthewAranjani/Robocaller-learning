@@ -1,0 +1,21 @@
+# Node modules
+node_modules/
+
+# Environment variables
+robocall-app/.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS-specific files
+.DS_Store
+
+# Build output (if you use a build tool)
+dist/
+build/
+
+# IDE folders
+.vscode/
+.idea/

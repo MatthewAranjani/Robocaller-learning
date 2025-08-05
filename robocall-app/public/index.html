@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Robocaller</title>
+  <style>
+    :root {
+      --primary: #0A00D1;
+      --secondary: #05E845;
+      --bg: #0F0F10;
+      --text: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text);
+    }
+
+    .container {
+      text-align: center;
+      background-color: #000000;
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 20px rgba(10, 0, 209, 0.4);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+      color: var(--secondary);
+      font-size: 2rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      background: #101010;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--secondary);
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #1500ff;
+    }
+
+    #status {
+      margin-top: 1.5rem;
+      font-weight: bold;
+      color: var(--secondary);
+      min-height: 1.5em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>RoboCaller</h1>
+    <input type="text" id="phone" placeholder="+91xxxxxxxxxx" value="+91..." />
+    <button onclick="startCall()">Start Robocall</button>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    async function startCall() {
+      const phone = document.getElementById("phone").value.trim();
+      const status = document.getElementById("status");
+
+      if (!phone) {
+        status.textContent = "❗ Phone number is required.";
+        return;
+      }
+
+      status.textContent = "📞 Calling...";
+
+      try {
+        const response = await fetch("/call", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ to: phone })
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          status.textContent = "✅ Call started! SID: " + result.sid;
+        } else {
+          status.textContent = "❌ Error: " + (result.error || "Unknown error");
+        }
+      } catch (err) {
+        status.textContent = "❌ Network error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
